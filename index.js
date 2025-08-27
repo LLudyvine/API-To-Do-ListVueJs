@@ -38,11 +38,11 @@ app.post("/api/tasks", (req, res) => {
 })
 
 app.delete("/api/tasks/:id", (req, res) => {
-    if (!tasks.has(req.params.id)) {
+    if (!tasks.has(Number(req.params.id))) {
         res.status(404).json({ error: "Tâche introuvable" });
     }
     else { 
-        tasks.delete(req.params.id);
+        tasks.delete(Number(req.params.id));
         res.status(204).send();
     }
 })
